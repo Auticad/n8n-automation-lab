@@ -1,7 +1,7 @@
 # Workflow: Marketing Generator
 
 **Livello di complessità:** ⚡⚡⚡⚡ Esperto  
-**Nodi:** 18 · **Trigger:** Manuale · **ID n8n:** `1hRhUQ8JI2zH6ZJN`
+**Nodi:** 19 · **Trigger:** Manuale · **ID n8n:** `1hRhUQ8JI2zH6ZJN`
 
 ---
 
@@ -13,48 +13,38 @@ I tre output vengono ricombinati, salvati come Google Docs, convertiti in PDF co
 
 ---
 
-## Schema del flusso
+## Diagramma del flusso
 
-```
-Trigger (manuale)
-      │
-Get row(s) in sheet
-(filtra Promozione = "si")
-      │
-    Sort
-(↓ Quantità)
-      │
-    Limit
-(top 1 prodotto)
-      │
-HTTP Request
-(gpt-4o-search-preview — report di mercato)
-      │
-      ├────────────────────┬────────────────────┐
-      │                    │                    │
- LLM Chain          LLM Chain1          LLM Chain2
- (post social)    (image prompt)      (video prompt)
- OpenAI gpt-4o    OpenAI gpt-4o       OpenAI gpt-4o
-      │                    │                    │
- Edit Fields        Edit Fields1        Edit Fields2
- ("Social")         ("Image")           ("Video")
-      │                    │                    │
-      └────────────────────┴────────────────────┘
-                           │
-                         Merge
-                  (combine by position)
-                           │
-                    Creo un DOCS
-                  (Google Drive → Docs)
-                           │
-                   Coverto in PDF
-                  (Google Drive → PDF)
-                           │
-                 Code in JavaScript
-              (rinomina → Report_Strategico_DATA.pdf)
-                           │
-                   Send a message
-                  (Gmail con allegato PDF)
+```mermaid
+flowchart TB
+    A([▶️ Manual Trigger]):::trigger --> B([📊 Get rows in sheet\nPromozione = si]):::storage
+    B --> C([↕️ Sort\nQuantità decrescente]):::util
+    C --> D([1️⃣ Limit\ntop 1 prodotto]):::util
+    D --> E([🔎 HTTP Request\ngpt-4o-search-preview]):::http
+
+    subgraph PAR["⚡ Tre branch in parallelo — OpenAI gpt-4o"]
+        F1([✍️ Basic LLM Chain\npost social]):::ai --> G1([🏷️ Edit Fields\nSocial]):::util
+        F2([🎨 Basic LLM Chain1\nprompt immagine]):::ai --> G2([🏷️ Edit Fields1\nImage]):::util
+        F3([🎬 Basic LLM Chain2\nprompt video]):::ai --> G3([🏷️ Edit Fields2\nVideo]):::util
+    end
+
+    E --> F1
+    E --> F2
+    E --> F3
+    G1 --> H([🔀 Merge\ncombine by position]):::util
+    G2 --> H
+    G3 --> H
+    H --> I([📝 Creo un DOCS\nGoogle Drive]):::storage
+    I --> J([📑 Coverto in PDF\nGoogle Drive]):::storage
+    J --> K([🏷️ Code in JavaScript\nrinomina il PDF con la data]):::util
+    K --> L([✉️ Send a message\nGmail con allegato PDF]):::output
+
+    classDef trigger fill:#6B48FF,color:#fff,stroke:#4B2FE0
+    classDef ai fill:#10A37F,color:#fff,stroke:#0D7A5F
+    classDef http fill:#E8652A,color:#fff,stroke:#C04A12
+    classDef util fill:#888,color:#fff,stroke:#555
+    classDef storage fill:#1E88E5,color:#fff,stroke:#1565C0
+    classDef output fill:#0077B5,color:#fff,stroke:#005580
 ```
 
 ---

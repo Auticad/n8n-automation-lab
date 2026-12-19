@@ -201,8 +201,8 @@ n8n-automation-lab/
 │   │   ├── README.md                            ← schema, nodi, istruzioni, troubleshooting
 │   │   ├── test.md                              ← 7 curl di test con risultati attesi
 │   │   ├── package.json, jest.config.js         ← configurazione dei test (Jest, fast-check)
-│   │   └── tests/                               ← test sul codice dei nodi Code
-│   │       └── integration/                     ← segnaposto, test da scrivere
+│   │   └── tests/                               ← test unitari sui moduli di riferimento
+│   │       └── integration/                     ← test sul JSON e sul codice reale dei nodi
 │   ├── 06-automazione-post-linkedin/
 │   │   ├── Linkedin_Automation.json             ← workflow importabile (sanitizzato)
 │   │   └── README.md                            ← guida: nodi, credenziali, istruzioni
@@ -236,7 +236,10 @@ n8n-automation-lab/
 
 ## Test del workflow 05
 
-Il workflow 05 contiene logica in JavaScript nei nodi Code (validazione e troncamento del payload, parsing della risposta di Gemini, costruzione della riga per Google Sheets). Le funzioni equivalenti sono in `tests/` e sono coperte da test unitari e da test basati su proprietà (Jest e fast-check):
+Il workflow 05 contiene logica in JavaScript nei nodi Code (validazione e troncamento del payload, parsing della risposta di Gemini, gestione dei casi di errore). I test (Jest e fast-check) sono su due livelli:
+
+- **unitari e basati su proprietà**, su tre moduli di riferimento in `tests/` che modellano la logica dei nodi;
+- **di integrazione**, in `tests/integration/`: leggono il JSON esportato, controllano la struttura del grafo (connessioni, codici 200/400/415/429/500, retry da 60 secondi con limite di 3, tab `Errors` e `Classificazioni`, assenza di chiavi e host reali, workflow importato inattivo) ed eseguono il codice reale dei nodi Code, senza bisogno di n8n.
 
 ```bash
 cd workflows/05-webhook-gemini-classifier
@@ -244,7 +247,7 @@ npm install
 npx jest --runInBand
 ```
 
-La cartella `tests/integration/` contiene per ora solo un segnaposto. Le chiamate di prova end-to-end sono in `test.md` (sette `curl` con risultati attesi, da eseguire in modalità test).
+I test non toccano Gemini né Google Sheets. Le chiamate di prova end-to-end contro un'istanza n8n sono in `test.md` (sette `curl` con risultati attesi, da eseguire in modalità test).
 
 ---
 
@@ -295,7 +298,7 @@ Questi file non sono documentazione secondaria aggiunta a posteriori: sono stati
 - **Non sono workflow pronti all'uso.** I JSON sono ripuliti: servono credenziali tue e gli ID delle tue risorse (fogli, cartelle) prima del primo avvio.
 - **Servizi e modelli esterni cambiano.** I workflow usano modelli come `gemini-2.5-flash`, `gpt-4o` e `gpt-4.1-mini` e API di terze parti (KIE AI, Runway ML, ElevenLabs, Tavily): nomi dei modelli, endpoint e limiti possono cambiare nel tempo.
 - **Le API a pagamento hanno un costo** per ogni esecuzione.
-- **I test coprono solo il workflow 05**, e solo il codice dei nodi Code: gli altri workflow si verificano eseguendoli in n8n.
+- **I test coprono solo il workflow 05**: struttura del JSON e codice dei nodi Code, non le chiamate ai servizi esterni. Gli altri workflow si verificano eseguendoli in n8n.
 - **Le guide HTML coprono solo i workflow 01–05**; per 06–11 la documentazione è il README della cartella.
 
 ---

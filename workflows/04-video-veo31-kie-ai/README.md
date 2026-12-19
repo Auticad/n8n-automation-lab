@@ -13,41 +13,37 @@ I due branch vengono ricombinati e il workflow chiama l'API **KIE AI Veo 3.1** i
 
 ---
 
-## Schema del flusso
+## Diagramma del flusso
 
-```
-On form submission (descrizione + stile + immagine)
-              │
-    ┌─────────┴──────────┐
-    │                    │
-Branch A              Branch B
-    │                    │
-Basic LLM Chain     Code in JavaScript
-(gpt-4o → prompt)   (file → base64)
-    │                    │
-Edit Fields         HTTP Request
-("prompt")          (upload → downloadUrl)
-    │                    │
-    └─────────┬──────────┘
-              │
-            Merge
-(prompt + downloadUrl)
-              │
-       Submit_Veo_task
-    (KIE AI Veo 3.1 API)
-              │
-        ┌─────┴──── polling loop ────────────────┐
-        │                                         │
-  HTTP Request1 → If (completeTime ≠ ∅?)         │
-        │                │                        │
-        │          True  │  False                 │
-        │                │  Wait_60s ─────────────┘
-        │
-   Download Video
-  (GET MP4 → binario)
-        │
-  Send a message
-  (Gmail + allegato MP4)
+```mermaid
+flowchart TB
+    A([📋 On form submission\ndescrizione + stile + immagine]):::trigger
+
+    subgraph BA["Branch A — prompt"]
+        B([✍️ Basic LLM Chain\nOpenAI gpt-4o]):::ai --> C([🏷️ Edit Fields\ncampo prompt]):::util
+    end
+
+    subgraph BB["Branch B — immagine"]
+        D([🔄 Code in JavaScript\nfile → base64]):::util --> E([☁️ HTTP Request\nupload su KIE AI]):::http
+    end
+
+    A --> B
+    A --> D
+    C --> F([🔀 Merge\nprompt + downloadUrl]):::util
+    E --> F
+    F --> G([🎬 Submit_Veo_task\nKIE AI Veo 3.1]):::http
+    G --> H([🔎 HTTP Request1\nstato del task]):::http
+    H --> I([🔀 If\ncompleteTime valorizzato?]):::util
+    I -- "no" --> W([⏱️ Wait_60s]):::util
+    W -. polling .-> H
+    I -- "sì" --> J([⬇️ Download Video\nMP4 come binario]):::http
+    J --> K([✉️ Send a message\nGmail con allegato MP4]):::output
+
+    classDef trigger fill:#6B48FF,color:#fff,stroke:#4B2FE0
+    classDef ai fill:#10A37F,color:#fff,stroke:#0D7A5F
+    classDef http fill:#E8652A,color:#fff,stroke:#C04A12
+    classDef util fill:#888,color:#fff,stroke:#555
+    classDef output fill:#0077B5,color:#fff,stroke:#005580
 ```
 
 ---

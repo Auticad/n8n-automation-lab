@@ -136,24 +136,20 @@ describe('validateAndTruncate — unit tests', () => {
 // ---------------------------------------------------------------------------
 
 /**
- * Verifica ricorsivamente se un valore contiene undefined.
- * JSON.stringify converte undefined → null, quindi oggetti con undefined
- * non producono un round-trip perfetto — è comportamento corretto di JSON.
+ * Generatore di payload rappresentabili in JSON.
+ * fc.object() può produrre undefined, Infinity, NaN e -0: JSON.stringify li
+ * converte (in null o 0), quindi il round-trip non sarebbe fedele. Un body HTTP
+ * reale passa sempre da JSON.parse e non può contenerli: il passaggio
+ * stringify/parse li normalizza come farebbe la rete.
  */
-function containsUndefined(value) {
-  if (value === undefined) return true;
-  if (value === null || typeof value !== 'object') return false;
-  if (Array.isArray(value)) return value.some(containsUndefined);
-  return Object.values(value).some(containsUndefined);
-}
+const jsonPayload = () => fc.object().map((o) => JSON.parse(JSON.stringify(o)));
 
 describe('Property 1: payload JSON valido passato invariato', () => {
   // Feature: webhook-gemini-classifier, Property 1: payload JSON valido passato invariato
   test('qualsiasi oggetto JSON valido viene passato senza modifiche semantiche', () => {
     fc.assert(
       fc.property(
-        // Filtra oggetti con undefined: non sono JSON-serializzabili senza perdita
-        fc.object().filter((o) => !containsUndefined(o)),
+        jsonPayload(),
         (payload) => {
           const result = validateAndTruncate(payload, JSON_HEADERS);
 

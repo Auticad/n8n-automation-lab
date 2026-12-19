@@ -1,7 +1,7 @@
 # Workflow: Consulenza
 
 **Livello di complessità:** ⚡⚡ Intermedio  
-**Nodi:** 7 · **Trigger:** Form pubblico · **ID n8n:** `MzzMB2UcQWTsW0ce`
+**Nodi:** 6 · **Trigger:** Form pubblico · **ID n8n:** `MzzMB2UcQWTsW0ce`
 
 ---
 
@@ -14,18 +14,21 @@ Gestisce la prenotazione di consulenze tramite un form web. All'invio del form e
 
 ---
 
-## Schema del flusso
+## Diagramma del flusso
 
-```
-On form submission
-       │
-  Edit Fields
-       │
-  ┌────┴────┐
-  │         │
-Append     AI Agent ← Google Gemini Chat Model
-row in       │
-sheet    Send a message (Gmail)
+```mermaid
+flowchart LR
+    A([📋 On form submission\nForm pubblico]):::trigger --> B([✏️ Edit Fields\nnormalizza campi + timestamp]):::util
+    B --> C([📊 Append row in sheet\nGoogle Sheets]):::storage
+    B --> D([🤖 AI Agent\ntesto email di conferma]):::ai
+    M([✨ Google Gemini Chat Model]):::ai -. modello .-> D
+    D --> E([✉️ Send a message\nGmail]):::output
+
+    classDef trigger fill:#6B48FF,color:#fff,stroke:#4B2FE0
+    classDef ai fill:#10A37F,color:#fff,stroke:#0D7A5F
+    classDef util fill:#888,color:#fff,stroke:#555
+    classDef storage fill:#1E88E5,color:#fff,stroke:#1565C0
+    classDef output fill:#0077B5,color:#fff,stroke:#005580
 ```
 
 ---

@@ -11,26 +11,22 @@ Riceve un'immagine e un prompt testuale tramite form, chiama direttamente l'API 
 
 ---
 
-## Schema del flusso
+## Diagramma del flusso
 
-```
-On form submission (immagine + prompt)
-        │
-  Extract from File
-  (binario → base64)
-        │
-   HTTP Request
-  (API Gemini 2.5 Flash Image)
-        │
-       If
-  (risposta contiene immagine?)
-   ┌────┴────┐
-  Sì        No
-   │         │
-Convert    Stop and Error
-to File    (messaggio di errore)
-   │
-Upload file (Google Drive)
+```mermaid
+flowchart LR
+    A([📋 On form submission\nimmagine + prompt]):::trigger --> B([📄 Extract from File\nbinario → base64]):::util
+    B --> C([🎨 HTTP Request\nGemini 2.5 Flash Image]):::http
+    C --> D([🔀 If\nla risposta contiene un'immagine?]):::util
+    D -- "sì" --> E([🔄 Convert to File\nbase64 → binario]):::util
+    E --> F([☁️ Upload file\nGoogle Drive]):::storage
+    D -- "no" --> G([⛔ Stop and Error\nmessaggio di errore]):::error
+
+    classDef trigger fill:#6B48FF,color:#fff,stroke:#4B2FE0
+    classDef http fill:#E8652A,color:#fff,stroke:#C04A12
+    classDef util fill:#888,color:#fff,stroke:#555
+    classDef storage fill:#1E88E5,color:#fff,stroke:#1565C0
+    classDef error fill:#D32F2F,color:#fff,stroke:#9A0007
 ```
 
 ---

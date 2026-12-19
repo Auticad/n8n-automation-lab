@@ -3,7 +3,7 @@
 ## Panoramica
 
 **File JSON:** `Linkedin_Automation.json`  
-**Scopo:** Pipeline fully-automated per la pubblicazione di contenuti su LinkedIn. L'utente invia un argomento tramite Telegram, un agente AI ricerca le tendenze attuali via Tavily, genera il testo del post ottimizzato per LinkedIn, crea un prompt per l'immagine, genera l'immagine con DALL-E 3 e pubblica automaticamente il post con immagine su LinkedIn.  
+**Scopo:** Pipeline fully-automated per la pubblicazione di contenuti su LinkedIn. L'utente invia un argomento tramite Telegram, un agente AI ricerca le tendenze attuali via Tavily, genera il testo del post ottimizzato per LinkedIn, crea un prompt per l'immagine, genera l'immagine con OpenAI `gpt-image-1` e pubblica automaticamente il post con immagine su LinkedIn.  
 **Trigger:** Messaggio Telegram.  
 **Stack:** Telegram, OpenAI GPT-4.1-mini, OpenAI Images API (gpt-image-1), Tavily Search, LinkedIn API.
 
