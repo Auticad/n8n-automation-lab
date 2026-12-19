@@ -114,4 +114,4 @@ Per questo motivo è necessario il nodo **Download Video** prima di Gmail: scari
 
 ## Guida completa
 
-[→ Apri la guida HTML dettagliata con schema a colori](../../docs/guida_workflow_video_veo31.html)
+[→ Apri la guida HTML dettagliata con schema a colori](https://auticad.github.io/n8n-automation-lab/guida_workflow_video_veo31.html)

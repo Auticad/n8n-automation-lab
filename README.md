@@ -10,11 +10,11 @@ Una collezione di workflow n8n organizzati per **livello di complessità crescen
 
 | # | Nome | Complessità | Trigger | Tecnologie | Guida |
 |---|---|---|---|---|---|
-| 01 | [Consulenza](workflows/01-consulenza/) | ⚡⚡ Intermedio | Form pubblico | Google Sheets, Gemini, Gmail, AI Agent | [HTML](docs/guida_workflow_consulenza.html) |
-| 02 | [Progetto1](workflows/02-progetto1/) | ⚡⚡⚡ Avanzato | Form con upload | Gemini API (HTTP), Google Drive, dati binari, If | [HTML](docs/guida_workflow_progetto1.html) |
-| 03 | [Marketing Generator](workflows/03-marketing-generator/) | ⚡⚡⚡⚡ Esperto | Manuale | OpenAI Search, gpt-4o (×3), Google Sheets, Drive, Gmail, fork parallelo | [HTML](docs/guida_workflow_marketing_generator.html) |
-| 04 | [Video VEO3.1 KIE AI](workflows/04-video-veo31-kie-ai/) | ⚡⚡⚡⚡ Esperto | Form con upload | gpt-4o, KIE AI Veo 3.1, binary upload, polling loop, Gmail | [HTML](docs/guida_workflow_video_veo31.html) |
-| 05 | [Webhook Gemini Classifier](workflows/05-webhook-gemini-classifier/) | ⚡⚡⚡⚡ Esperto | HTTP Webhook | Gemini 2.5 Flash, Google Sheets, retry loop, dead-letter | [HTML](docs/guida_workflow_webhook_gemini_classifier.html) |
+| 01 | [Consulenza](workflows/01-consulenza/) | ⚡⚡ Intermedio | Form pubblico | Google Sheets, Gemini, Gmail, AI Agent | [HTML](https://auticad.github.io/n8n-automation-lab/guida_workflow_consulenza.html) |
+| 02 | [Progetto1](workflows/02-progetto1/) | ⚡⚡⚡ Avanzato | Form con upload | Gemini API (HTTP), Google Drive, dati binari, If | [HTML](https://auticad.github.io/n8n-automation-lab/guida_workflow_progetto1.html) |
+| 03 | [Marketing Generator](workflows/03-marketing-generator/) | ⚡⚡⚡⚡ Esperto | Manuale | OpenAI Search, gpt-4o (×3), Google Sheets, Drive, Gmail, fork parallelo | [HTML](https://auticad.github.io/n8n-automation-lab/guida_workflow_marketing_generator.html) |
+| 04 | [Video VEO3.1 KIE AI](workflows/04-video-veo31-kie-ai/) | ⚡⚡⚡⚡ Esperto | Form con upload | gpt-4o, KIE AI Veo 3.1, binary upload, polling loop, Gmail | [HTML](https://auticad.github.io/n8n-automation-lab/guida_workflow_video_veo31.html) |
+| 05 | [Webhook Gemini Classifier](workflows/05-webhook-gemini-classifier/) | ⚡⚡⚡⚡ Esperto | HTTP Webhook | Gemini 2.5 Flash, Google Sheets, retry loop, dead-letter | [HTML](https://auticad.github.io/n8n-automation-lab/guida_workflow_webhook_gemini_classifier.html) |
 | 06 | [Automazione Post LinkedIn](workflows/06-automazione-post-linkedin/) | ⚡⚡⚡ Avanzato | Messaggio Telegram | OpenAI GPT-4.1-mini, AI Agent, Tavily, generazione immagine, LinkedIn | [README](workflows/06-automazione-post-linkedin/README.md) |
 | 07 | [Generatore Storie AI](workflows/07-generatore-storie-ai/) | ⚡⚡⚡⚡ Esperto | Chat n8n | OpenAI, Runway ML, ElevenLabs, Wait, Google Drive, Google Sheets | [README](workflows/07-generatore-storie-ai/README.md) |
 | 08 | [Panoramica Nodi AI](workflows/08-guida-nodi-ai-n8n/) | ⚡⚡ Intermedio | Manuale | AI Agent, LLM Chain, Information Extractor, Sentiment Analysis, Text Classifier, Summarization | [README](workflows/08-guida-nodi-ai-n8n/README.md) |

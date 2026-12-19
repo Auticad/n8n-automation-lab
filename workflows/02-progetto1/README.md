@@ -82,4 +82,4 @@ Upload file (Google Drive)
 
 ## Guida completa
 
-[→ Apri la guida HTML dettagliata](../../docs/guida_workflow_progetto1.html)
+[→ Apri la guida HTML dettagliata](https://auticad.github.io/n8n-automation-lab/guida_workflow_progetto1.html)

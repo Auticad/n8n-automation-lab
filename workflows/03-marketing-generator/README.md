@@ -122,4 +122,4 @@ HTTP Request
 
 ## Guida completa
 
-[→ Apri la guida HTML dettagliata con schema a colori](../../docs/guida_workflow_marketing_generator.html)
+[→ Apri la guida HTML dettagliata con schema a colori](https://auticad.github.io/n8n-automation-lab/guida_workflow_marketing_generator.html)
