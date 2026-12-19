@@ -1,0 +1,210 @@
+{
+  "name": "Panoramica Nodi AI",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "id": "c820ea8c-ca82-4a5d-a67b-ab0823f49107",
+      "name": "When clicking 'Execute workflow'"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=In the response return only this data: onion+ pepper+ carrot",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [240, 0],
+      "id": "a05a9aa8-a00d-4e05-bf30-011d90bc2ee0",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Content: {{ $json.Content }}",
+        "messages": {"messageValues": [{"message": "summarize content"}]},
+        "batching": {"batchSize": 10, "delayBetweenBatches": 3000}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [864, 0],
+      "id": "02df1c6d-282f-4042-9bd4-da90cb07c39e",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "text": "Hi, my name is Sarah Johnson. I live in New York, and I recently purchased the Zapier Masterclass Course on February 12, 2025. I paid $79 using my Visa card ending in 4567. Please send the invoice to my email: sarah.johnson@example.com. My phone number is +1-202-555-0147. Thank you!",
+        "attributes": {
+          "attributes": [
+            {"name": "name", "description": "name of the person"},
+            {"name": "email", "description": "email of the person"}
+          ]
+        },
+        "options": {"systemPromptTemplate": "You are an expert extraction algorithm.\nOnly extract relevant information from the text.\nIf you do not know the value of an attribute asked to extract, you may omit the attribute's value."}
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [1488, 0],
+      "id": "ff9cbdc3-975c-4b89-a1e4-4a396928f7b1",
+      "name": "Information Extractor"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": ".",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainRetrievalQa",
+      "typeVersion": 1.6,
+      "position": [240, 1184],
+      "id": "ed3f4c6c-5575-4d5e-9df8-06d56f4bfd34",
+      "name": "Question and Answer Chain"
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $json.chatInput }}",
+        "options": {"categories": "Positive, Neutral, Negatives", "includeDetailedResults": true, "enableAutoFixing": false}
+      },
+      "type": "@n8n/n8n-nodes-langchain.sentimentAnalysis",
+      "typeVersion": 1.1,
+      "position": [240, 576],
+      "id": "b255fe87-ad60-48ba-b1a2-509fdf4574f1",
+      "name": "Sentiment Analysis"
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $json.chatInput }}",
+        "categories": {
+          "categories": [
+            {"category": "vegeteable", "description": "this is for a vegeteable"},
+            {"category": "fruit", "description": "this is for a fruit"},
+            {"category": "meat", "description": "this is for a meat"}
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [864, 576],
+      "id": "e4a2e58b-e043-45c2-ae43-55cb8d0acc87",
+      "name": "Text Classifier"
+    },
+    {
+      "parameters": {"options": {}},
+      "type": "@n8n/n8n-nodes-langchain.chainSummarization",
+      "typeVersion": 2.1,
+      "position": [1568, 576],
+      "id": "b0c35524-590c-4128-835f-3b8f926bbaf0",
+      "name": "Summarization Chain"
+    },
+    {
+      "parameters": {"model": {"__rl": true, "mode": "list", "value": "gpt-4.1-mini"}, "options": {}},
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [208, 192],
+      "id": "c3886179-b4ed-4461-9d34-6f77f10675a6",
+      "name": "OpenAI Chat Model1"
+    },
+    {
+      "parameters": {"model": {"__rl": true, "mode": "list", "value": "gpt-4.1-mini"}, "options": {}},
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [848, 160],
+      "id": "79b97410-c27d-4818-bf1f-bcdf825124e0",
+      "name": "OpenAI Chat Model"
+    },
+    {
+      "parameters": {"model": {"__rl": true, "mode": "list", "value": "gpt-4.1-mini"}, "options": {}},
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [1472, 160],
+      "id": "d363f945-8a65-4eb1-9525-b7f4d7dc5890",
+      "name": "OpenAI Chat Model2"
+    },
+    {
+      "parameters": {"model": {"__rl": true, "mode": "list", "value": "gpt-4.1-mini"}, "options": {}},
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [208, 1344],
+      "id": "4fff2d7c-81f8-4bfc-928d-b03348ea99f5",
+      "name": "OpenAI Chat Model3"
+    },
+    {
+      "parameters": {"model": {"__rl": true, "mode": "list", "value": "gpt-4.1-mini"}, "options": {}},
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [208, 752],
+      "id": "60abbd20-4bb5-4dd7-95f7-363f0410afd8",
+      "name": "OpenAI Chat Model4"
+    },
+    {
+      "parameters": {"model": {"__rl": true, "mode": "list", "value": "gpt-4.1-mini"}, "options": {}},
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [832, 736],
+      "id": "8a7fe355-c34e-4eaa-a355-59422182a06b",
+      "name": "OpenAI Chat Model5"
+    },
+    {
+      "parameters": {"model": {"__rl": true, "mode": "list", "value": "gpt-4.1-mini"}, "options": {}},
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [1520, 736],
+      "id": "bc2ec570-7e07-4ce5-a36c-95c2ae145fd4",
+      "name": "OpenAI Chat Model6"
+    },
+    {
+      "parameters": {"model": {"__rl": true, "mode": "list", "value": "gpt-4.1-mini"}, "options": {}},
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [256, 1632],
+      "id": "b8d21974-7968-4470-8986-55e939c085b2",
+      "name": "OpenAI Chat Model7"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [320, 224],
+      "id": "282c590a-30ce-42e1-aee9-c10d2e61eedd",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [656, 80],
+      "id": "a18f039c-1a58-4c7a-8ef8-5e3f02e2455b",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {"options": {"numberOfItems": 3, "separator": "\\n"}},
+      "type": "@n8n/n8n-nodes-langchain.outputParserItemList",
+      "typeVersion": 1,
+      "position": [512, 208],
+      "id": "d89075f2-534e-4c49-baab-fa133d688768",
+      "name": "Item List Output Parser"
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {"main": [[{"node": "AI Agent", "type": "main", "index": 0}]]},
+    "OpenAI Chat Model1": {"ai_languageModel": [[{"node": "AI Agent", "type": "ai_languageModel", "index": 0}]]},
+    "OpenAI Chat Model": {"ai_languageModel": [[{"node": "Basic LLM Chain", "type": "ai_languageModel", "index": 0}]]},
+    "OpenAI Chat Model2": {"ai_languageModel": [[{"node": "Information Extractor", "type": "ai_languageModel", "index": 0}]]},
+    "OpenAI Chat Model3": {"ai_languageModel": [[{"node": "Question and Answer Chain", "type": "ai_languageModel", "index": 0}]]},
+    "OpenAI Chat Model4": {"ai_languageModel": [[{"node": "Sentiment Analysis", "type": "ai_languageModel", "index": 0}]]},
+    "OpenAI Chat Model5": {"ai_languageModel": [[{"node": "Text Classifier", "type": "ai_languageModel", "index": 0}]]},
+    "OpenAI Chat Model6": {"ai_languageModel": [[{"node": "Summarization Chain", "type": "ai_languageModel", "index": 0}]]},
+    "Simple Memory": {"ai_memory": [[{"node": "AI Agent", "type": "ai_memory", "index": 0}]]},
+    "Item List Output Parser": {"ai_outputParser": [[{"node": "AI Agent", "type": "ai_outputParser", "index": 0}]]}
+  },
+  "active": false,
+  "settings": {"executionOrder": "v1"},
+  "meta": {},
+  "id": "ZTI5tKYaoMX5qlxc",
+  "tags": []
+}

@@ -2,7 +2,7 @@
 
 Una collezione di workflow n8n organizzati per **livello di complessità crescente** — da automazioni semplici a integrazioni con API esterne, gestione di dati binari e logica condizionale.
 
-> Ogni workflow include il file JSON importabile, un README con schema e istruzioni, e una guida HTML dettagliata.
+> Ogni workflow include il file JSON importabile e un README con schema e istruzioni. I workflow 01–05 hanno anche una guida HTML dettagliata.
 
 ---
 
@@ -15,8 +15,16 @@ Una collezione di workflow n8n organizzati per **livello di complessità crescen
 | 03 | [Marketing Generator](workflows/03-marketing-generator/) | ⚡⚡⚡⚡ Esperto | Manuale | OpenAI Search, gpt-4o (×3), Google Sheets, Drive, Gmail, fork parallelo | [HTML](docs/guida_workflow_marketing_generator.html) |
 | 04 | [Video VEO3.1 KIE AI](workflows/04-video-veo31-kie-ai/) | ⚡⚡⚡⚡ Esperto | Form con upload | gpt-4o, KIE AI Veo 3.1, binary upload, polling loop, Gmail | [HTML](docs/guida_workflow_video_veo31.html) |
 | 05 | [Webhook Gemini Classifier](workflows/05-webhook-gemini-classifier/) | ⚡⚡⚡⚡ Esperto | HTTP Webhook | Gemini 2.5 Flash, Google Sheets, retry loop, dead-letter | [HTML](docs/guida_workflow_webhook_gemini_classifier.html) |
+| 06 | [Automazione Post LinkedIn](workflows/06-automazione-post-linkedin/) | ⚡⚡⚡ Avanzato | Messaggio Telegram | OpenAI GPT-4.1-mini, AI Agent, Tavily, generazione immagine, LinkedIn | [README](workflows/06-automazione-post-linkedin/README.md) |
+| 07 | [Generatore Storie AI](workflows/07-generatore-storie-ai/) | ⚡⚡⚡⚡ Esperto | Chat n8n | OpenAI, Runway ML, ElevenLabs, Wait, Google Drive, Google Sheets | [README](workflows/07-generatore-storie-ai/README.md) |
+| 08 | [Panoramica Nodi AI](workflows/08-guida-nodi-ai-n8n/) | ⚡⚡ Intermedio | Manuale | AI Agent, LLM Chain, Information Extractor, Sentiment Analysis, Text Classifier, Summarization | [README](workflows/08-guida-nodi-ai-n8n/README.md) |
+| 09 | [Riepilogo Automatico Documenti](workflows/09-riepilogo-automatico-documenti/) | ⚡⚡ Intermedio | Google Drive (polling) | Google Drive, Extract from File, LLM Chain, Output Parser, Google Sheets | [README](workflows/09-riepilogo-automatico-documenti/README.md) |
+| 10 | [Tracciatore Spese AI](workflows/10-tracciatore-spese-ai/) | ⚡⚡⚡ Avanzato | Chat n8n | AI Agent con memoria, Tool Workflow, Information Extractor, Google Sheets | [README](workflows/10-tracciatore-spese-ai/README.md) |
+| 11 | [Valutatore CV HR Expert](workflows/11-valutatore-cv-hr-expert/) | ⚡⚡⚡ Avanzato | Form con upload | Extract from File, Information Extractor, Summarization Chain, Merge, Google Drive, Google Sheets | [README](workflows/11-valutatore-cv-hr-expert/README.md) |
 
 > Il workflow **GMAIL** (base) non è incluso perché considerato troppo semplice per documentazione dedicata.
+>
+> I workflow **06–11** sono stati aggiunti in un secondo momento e numerati in ordine di inserimento, non di difficoltà. Non hanno una guida HTML in `docs/`: la documentazione è nel README della rispettiva cartella. Gli ID di credenziali, fogli, cartelle e webhook sono sostituiti da segnaposto `YOUR_...`.
 
 ---
 
@@ -117,11 +125,30 @@ n8n-automation-lab/
 │   ├── 04-video-veo31-kie-ai/
 │   │   ├── video-veo31-kie-ai.json              ← workflow importabile (sanitizzato)
 │   │   └── README.md                            ← schema, nodi, istruzioni
-│   └── 05-webhook-gemini-classifier/
-│       ├── webhook-gemini-classifier.json       ← workflow importabile (sanitizzato)
-│       ├── README.md                            ← schema, nodi, istruzioni, troubleshooting
-│       ├── test.md                              ← 7 curl di test con risultati attesi
-│       └── tests/                              ← unit test Jest (fast-check)
+│   ├── 05-webhook-gemini-classifier/
+│   │   ├── webhook-gemini-classifier.json       ← workflow importabile (sanitizzato)
+│   │   ├── README.md                            ← schema, nodi, istruzioni, troubleshooting
+│   │   ├── test.md                              ← 7 curl di test con risultati attesi
+│   │   └── tests/                              ← unit test Jest (fast-check)
+│   ├── 06-automazione-post-linkedin/
+│   │   ├── Linkedin_Automation.json             ← workflow importabile (sanitizzato)
+│   │   └── README.md                            ← guida: nodi, credenziali, istruzioni
+│   ├── 07-generatore-storie-ai/
+│   │   ├── AI_Story_Generator.json              ← workflow importabile (sanitizzato)
+│   │   ├── AI_Story_Creator.pdf                 ← documento di accompagnamento
+│   │   └── README.md                            ← guida: nodi, credenziali, istruzioni
+│   ├── 08-guida-nodi-ai-n8n/
+│   │   ├── Panoramica_Nodi_AI.json              ← workflow importabile (sanitizzato)
+│   │   └── README.md                            ← guida: nodi, credenziali, istruzioni
+│   ├── 09-riepilogo-automatico-documenti/
+│   │   ├── Document_Summarizer.json             ← workflow importabile (sanitizzato)
+│   │   └── README.md                            ← guida: nodi, credenziali, istruzioni
+│   ├── 10-tracciatore-spese-ai/
+│   │   ├── Finance_Tracker.json                 ← workflow importabile (sanitizzato)
+│   │   └── README.md                            ← guida: nodi, credenziali, istruzioni
+│   └── 11-valutatore-cv-hr-expert/
+│       ├── HR_Expert.json                       ← workflow importabile (sanitizzato)
+│       └── README.md                            ← guida: nodi, credenziali, istruzioni
 └── docs/
     ├── guida_workflow_consulenza.html            ← guida dettagliata passo-passo
     ├── guida_workflow_progetto1.html             ← guida dettagliata passo-passo
@@ -151,6 +178,9 @@ Introduce il Form Trigger con upload file binario, l'estrazione manuale del bina
 **05 — Webhook Gemini Classifier (Esperto)**  
 Introduce il response mode sincrono del webhook (il client aspetta la risposta), la gestione esplicita del rate limiting con retry loop (If + Wait + contatore), il pattern dead-letter su Google Sheets per errori non recuperabili, e il multi-branch error handling con un nodo Respond dedicato per ogni codice HTTP. È il primo workflow della collection costruito con **Spec-Driven Development** tramite Kiro IDE (vedi sezione metodologia).
 
+
+**06–11 — Workflow aggiunti in seguito**  
+Non seguono l'ordine di difficoltà delle sezioni precedenti. Coprono: un agente AI che ricerca con Tavily e pubblica su LinkedIn partendo da Telegram (06); una pipeline multimediale con OpenAI, Runway ML ed ElevenLabs (07); una bacheca didattica dei principali nodi AI di n8n (08); il monitoraggio di una cartella Drive con estrazione e riepilogo dei PDF (09); un chatbot che registra spese ed entrate su Google Sheets tramite agente e sotto-workflow (10); lo screening di CV da form con estrazione dei dati, riepilogo e punteggio da 1 a 10 (11).
 ---
 
 ## Metodologia — Spec-Driven Development con Kiro

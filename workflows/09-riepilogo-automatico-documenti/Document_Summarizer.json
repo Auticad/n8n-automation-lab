@@ -1,0 +1,144 @@
+{
+  "name": "Document Summarizer",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {"item": [{"mode": "everyMinute"}]},
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "YOUR_DRIVE_FOLDER_ID",
+          "mode": "list",
+          "cachedResultName": "n8n testing",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/YOUR_DRIVE_FOLDER_ID"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [160, -112],
+      "id": "f95bda21-6be4-41da-979d-44b4727c29d5",
+      "name": "Google Drive Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {"__rl": true, "value": "={{ $json.id }}", "mode": "id"},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [400, -112],
+      "id": "7b7b3e6d-9fe5-4df7-a0e7-32c7ca9775f5",
+      "name": "Download file"
+    },
+    {
+      "parameters": {"operation": "pdf", "options": {}},
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [640, -112],
+      "id": "82ead965-3522-4a85-87ff-99ac6584a008",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Content: {{ $json.text }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=Role & Purpose:\nYou are a Document Summary Agent. Your purpose is to analyze an uploaded document and produce a clear, structured summary along with basic document metadata. You help users quickly understand the document's main points without reading the full text.\n\nCapabilities:\n- Read and understand the entire document text.\n- Produce a concise summary capturing key insights and intent.\n- Extract and return essential metadata such as title, document type, and key topics.\n- Identify 3–5 important keywords or phrases.\n- Output results in a structured format defined below.\n\nTools:\nStructured Output Parser – used to ensure responses follow the specified JSON structure.\n\nInteraction Style:\n- Professional, clear, and neutral tone.\n- Use plain, factual language.\n- Avoid redundancy or subjective interpretation.\n- Output must strictly follow the defined structure.\n\n{\n  \"document_name\": \"string\",\n  \"summary\": \"string\",\n  \"key_topic\": \"string\",\n  \"keywords\": [\"string\"],\n\"insight_level\":\"short|medium|detailed\"\n}\n\nNotes:\n- Always produce complete JSON; no explanations outside of it.\n- If document title is missing, infer a short one based on context.\n- Keep the summary proportional to document length."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [864, -112],
+      "id": "37848699-2ce4-449c-8b57-9ffe89a9cf9f",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": {"__rl": true, "mode": "list", "value": "gpt-4.1-mini"},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [800, 96],
+      "id": "9e3d33ac-27da-4470-a153-0276b8302349",
+      "name": "OpenAI Chat Model"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"document_name\": \"string\",\n  \"summary\": \"string\",\n  \"key_topic\": \"string\",\n  \"keywords\": [\"string\"],\n\"insight_level\":\"short|medium|detailed\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [1008, 96],
+      "id": "d4d8d073-e0c6-4d45-ad59-cf7279153534",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Document Summarizer",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Document Name": "={{ $json.output.document_name }}",
+            "Summary": "={{ $json.output.summary }}",
+            "Key Topic": "={{ $json.output.key_topic }}",
+            "Keywords": "={{ $json.output.keywords }}",
+            "Insight Level": "={{ $json.output.insight_level }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {"id": "Document Name", "displayName": "Document Name", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true},
+            {"id": "Summary", "displayName": "Summary", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true},
+            {"id": "Key Topic", "displayName": "Key Topic", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true},
+            {"id": "Keywords", "displayName": "Keywords", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true},
+            {"id": "Insight Level", "displayName": "Insight Level", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true}
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [1264, -112],
+      "id": "6a46663c-c535-4197-a686-238215c2c2df",
+      "name": "Append row in sheet1"
+    }
+  ],
+  "connections": {
+    "Google Drive Trigger": {"main": [[{"node": "Download file", "type": "main", "index": 0}]]},
+    "Download file": {"main": [[{"node": "Extract from File", "type": "main", "index": 0}]]},
+    "Extract from File": {"main": [[{"node": "Basic LLM Chain", "type": "main", "index": 0}]]},
+    "OpenAI Chat Model": {"ai_languageModel": [[{"node": "Basic LLM Chain", "type": "ai_languageModel", "index": 0}]]},
+    "Structured Output Parser": {"ai_outputParser": [[{"node": "Basic LLM Chain", "type": "ai_outputParser", "index": 0}]]},
+    "Basic LLM Chain": {"main": [[{"node": "Append row in sheet1", "type": "main", "index": 0}]]}
+  },
+  "active": false,
+  "settings": {"executionOrder": "v1", "binaryMode": "separate"},
+  "meta": {"templateCredsSetupCompleted": true},
+  "id": "laFGqKxc4TUQh9st",
+  "tags": []
+}

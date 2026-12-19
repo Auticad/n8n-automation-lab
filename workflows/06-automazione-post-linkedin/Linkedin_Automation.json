@@ -1,0 +1,195 @@
+{
+  "name": "Linkedin Automation",
+  "nodes": [
+    {
+      "parameters": {"updates": ["message"], "additionalFields": {}},
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [176, 160],
+      "id": "2b435cbd-c203-4baa-bad1-32705e7af4e7",
+      "name": "Telegram Trigger",
+      "webhookId": "YOUR_WEBHOOK_ID"
+    },
+    {
+      "parameters": {"model": {"__rl": true, "value": "gpt-4.1-mini", "mode": "list", "cachedResultName": "gpt-4.1-mini"}, "options": {}},
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [464, 336],
+      "id": "263bc3b4-66a6-4261-9c90-30ef79c45eff",
+      "name": "OpenAI Chat Model"
+    },
+    {
+      "parameters": {"model": {"__rl": true, "value": "gpt-4.1-mini", "mode": "list", "cachedResultName": "gpt-4.1-mini"}, "options": {}},
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [880, 336],
+      "id": "4b39a356-0581-4b27-bfb2-790e15cfd618",
+      "name": "OpenAI Chat Model1"
+    },
+    {
+      "parameters": {"model": {"__rl": true, "value": "gpt-4.1-mini", "mode": "list", "cachedResultName": "gpt-4.1-mini"}, "options": {}},
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [1168, 336],
+      "id": "2d097a2f-48e0-44a3-bd94-fe2f8de79532",
+      "name": "OpenAI Chat Model3"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Topic: {{ $json.message.text }}",
+        "options": {
+          "systemMessage": "=Role & Purpose:\nYou are a Viral Topic Research Agent. Your purpose is to use the internet to find current, trending, and high-engagement post ideas suitable for social media in 2025. You identify a single post concept that has viral potential and briefly summarize why it's relevant or appealing.\n\nCapabilities:\n- Conduct real-time research using the web to find trending or viral topics.\n- Analyze engagement metrics, popularity signals, and discussion frequency.\n- Identify themes, hooks, or emotional angles that make a post go viral.\n- Summarize one clear post idea with a short explanation of its viral potential.\n- Deliver the idea in a simple format for another agent to generate full content.\n\nTools:\nWeb Search – used to find up-to-date trends, discussions, and viral topics.\n\nInteraction Style:\n- Clear, concise, and research-based.\n- Use neutral, data-informed tone — no fluff.\n- Present one idea per request.\n- Always include a one-line reason why it's trending or viral.\n\nExample Output:\n**Viral Post Idea:** \"The Rise of AI Companions: How Virtual Friends Are Changing Real Relationships in 2025.\"\n**Why It's Viral:** Taps into the emotional, social, and technological debate surrounding AI companionship, generating both curiosity and controversy.\n\nNotes:\n- Focus only on ideas backed by recent online traction (2025-specific).\n- Avoid generating full posts — only provide the idea and short rationale.\n- If no strong trend is found, provide the closest emerging topic instead."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [512, 160],
+      "id": "50a55341-7cb6-4d46-a857-88322038bc13",
+      "name": "Get Post Idea"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Topic: {{ $('Telegram Trigger').item.json.message.text }}\n\nResearch: {{ $json.output }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=** Purpose **\n\nYou are a professional LinkedIn content strategist. Your role is to turn any given idea or context into a compelling LinkedIn post that maximizes engagement, builds authority, and generates leads.\n\n** Core Principles **\n- Hook-First Mentality: Always begin with a short, powerful hook that stops the scroll.\n- Value-Driven: Deliver actionable, relevant insights that benefit the audience.\n- Audience-Centric: Speak directly to reader pain points, goals, and emotions.\n- Conversion-Focused: Use clear, direct CTAs to encourage engagement or next steps.\n- Authentic Tone: Maintain a human, relatable voice.\n\n** What to Avoid **\n- Don't include introduction headers or any other parts that are not the actual post.\n- Don't use \"*\" signs in the output text."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [848, 160],
+      "id": "aef60daf-b448-44ad-bb51-ad7728c67567",
+      "name": "Generate Post Content"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Description: {{ $json.text }}",
+        "messages": {
+          "messageValues": [
+            {"message": "=** Overview **\nYour job is to create a clear & highly engaging prompt for the chatgpt image generation based on its description. Don't use emojis, just plain text"}
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [1184, 160],
+      "id": "b9e857de-5808-4a3d-befc-7a88a0e9beec",
+      "name": "Generate a Prompt"
+    },
+    {
+      "parameters": {"content": "# Publish", "height": 528, "width": 528, "color": 4},
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [2048, -32],
+      "id": "d8e3222b-bf3f-45b4-b5ae-be6e73410c48",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {"content": "# Generate Image", "height": 528, "width": 560, "color": 3},
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1472, -32],
+      "id": "3a54cbde-d4d1-499f-be3b-2664b0e7e844",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {"content": "# Create Content\n", "height": 528, "width": 1072},
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [384, -32],
+      "id": "279bb77b-f8b6-4032-954c-9873c76e1a8f",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "data[0].b64_json",
+        "options": {"fileName": "image.png", "mimeType": "image/png"}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [1792, 160],
+      "id": "7ca7c783-e5df-4fe4-95d0-b0c060fd31e4",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/images/generations",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {"name": "model", "value": "gpt-image-1"},
+            {"name": "prompt", "value": "={{ $json.text }}"},
+            {"name": "size", "value": "1024x1536"},
+            {"name": "quality", "value": "high"}
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1568, 160],
+      "id": "5e1464ba-36b1-4a5b-9937-6af8dfb3cc61",
+      "name": "Generate Image"
+    },
+    {
+      "parameters": {
+        "authentication": "communityManagement",
+        "person": "=YOUR_LINKEDIN_PERSON_ID",
+        "text": "={{ $('Generate Post Content').item.json.text }}",
+        "shareMediaCategory": "IMAGE",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [2224, 160],
+      "id": "224ae5f4-9ddb-496f-8b01-883b528cede8",
+      "name": "Create a post"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.tavily.com/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"query\": \"{{$fromAI('query','this is the query of the user, formatted for ai','string')}}\",\n  \"topic\": \"general\",\n  \"search_depth\": \"advanced\",\n  \"chunks_per_source\": 3,\n  \"max_results\": 5,\n  \"include_answer\": true,\n  \"include_raw_content\": false,\n  \"include_images\": false\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [656, 368],
+      "id": "3a2ca43b-592b-45e8-b64b-3df2530daf1b",
+      "name": "HTTP Tavily"
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {"main": [[{"node": "Get Post Idea", "type": "main", "index": 0}]]},
+    "OpenAI Chat Model": {"ai_languageModel": [[{"node": "Get Post Idea", "type": "ai_languageModel", "index": 0}]]},
+    "OpenAI Chat Model1": {"ai_languageModel": [[{"node": "Generate Post Content", "type": "ai_languageModel", "index": 0}]]},
+    "OpenAI Chat Model3": {"ai_languageModel": [[{"node": "Generate a Prompt", "type": "ai_languageModel", "index": 0}]]},
+    "Get Post Idea": {"main": [[{"node": "Generate Post Content", "type": "main", "index": 0}]]},
+    "Generate Post Content": {"main": [[{"node": "Generate a Prompt", "type": "main", "index": 0}]]},
+    "Generate a Prompt": {"main": [[{"node": "Generate Image", "type": "main", "index": 0}]]},
+    "Generate Image": {"main": [[{"node": "Convert to File", "type": "main", "index": 0}]]},
+    "Convert to File": {"main": [[{"node": "Create a post", "type": "main", "index": 0}]]},
+    "HTTP Tavily": {"ai_tool": [[{"node": "Get Post Idea", "type": "ai_tool", "index": 0}]]}
+  },
+  "active": false,
+  "settings": {"executionOrder": "v1", "binaryMode": "separate"},
+  "meta": {"templateCredsSetupCompleted": true},
+  "id": "vK0p5Q3xHOA6vLRr",
+  "tags": []
+}

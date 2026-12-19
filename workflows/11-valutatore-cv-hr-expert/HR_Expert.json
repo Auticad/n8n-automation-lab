@@ -1,0 +1,261 @@
+{
+  "name": "HR Expert",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Send CV",
+        "formFields": {
+          "values": [
+            {"fieldLabel": "Name", "placeholder": "Name", "requiredField": true},
+            {"fieldLabel": "Email", "fieldType": "email", "placeholder": "Email", "requiredField": true},
+            {"fieldLabel": "CV", "fieldType": "file", "acceptFileTypes": ".pdf", "requiredField": true}
+          ]
+        },
+        "options": {}
+      },
+      "id": "68ca5821-682d-41af-8b05-44bea4ef17ee",
+      "name": "On form submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [768, 560],
+      "webhookId": "YOUR_WEBHOOK_ID",
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {"operation": "pdf", "binaryPropertyName": "CV", "options": {}},
+      "id": "9ee0c221-b30e-446f-8a79-0f1fdacb2e15",
+      "name": "Extract from File",
+      "type": "n8n-nodes-base.extractFromFile",
+      "position": [1120, 560],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.text }}",
+        "attributes": {
+          "attributes": [
+            {"name": "Educational qualification", "description": "Summary of your academic career. Focus on your high school and university studies. Summarize in 100 words maximum and also include your grade if applicable.", "required": true},
+            {"name": "Job History", "description": "Work history summary. Focus on your most recent work experiences. Summarize in 100 words maximum", "required": true},
+            {"name": "Skills", "description": "Extract the candidate's technical skills. What software and frameworks they are proficient in. Make a bulleted list.", "required": true}
+          ]
+        },
+        "options": {"systemPromptTemplate": "You are an expert extraction algorithm.\nOnly extract relevant information from the text.\nIf you do not know the value of an attribute asked to extract, you may omit the attribute's value."}
+      },
+      "id": "0b5ede17-d8fb-4b48-9817-4bf374970b69",
+      "name": "Qualifications",
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "position": [1408, 736],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "options": {
+          "summarizationMethodAndPrompts": {
+            "values": {
+              "combineMapPrompt": "=Write a concise summary of the following:\n\nCity: {{ $json.output.city }}\nBirthdate: {{ $json.output.birthdate }}\nEducational qualification: {{ $json.output[\"Educational qualification\"] }}\nJob History: {{ $json.output[\"Job History\"] }}\nSkills: {{ $json.output.Skills }}\n\nUse 100 words or less. Be concise and conversational.",
+              "prompt": "=Write a concise summary of the following:\n\nCity: {{ $json.output.city }}\nBirthdate: {{ $json.output.birthdate }}\nEducational qualification: {{ $json.output[\"Educational qualification\"] }}\nJob History: {{ $json.output[\"Job History\"] }}\nSkills: {{ $json.output.Skills }}\n\nUse 100 words or less. Be concise and conversational."
+            }
+          }
+        }
+      },
+      "id": "b6b5827f-cf17-41b7-875e-3d330900e714",
+      "name": "Summarization Chain",
+      "type": "@n8n/n8n-nodes-langchain.chainSummarization",
+      "position": [1984, 560],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {"mode": "combine", "combineBy": "combineAll", "options": {}},
+      "id": "811055cf-1579-489e-9b64-c795dc40f204",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [1776, 560],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "list",
+          "cachedResultName": "HR Expert",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "DATA": "={{ $now.format('yyyy-MM-dd') }}",
+            "DOCUMENT TITLE": "={{ $('Merge').item.json.output.name }}",
+            "NUMBER": "={{ $('Personal Data').item.json.output.telephone.replace('+39', '') }}",
+            "EDUCATIONAL": "={{ $('Qualifications').item.json.output['Educational qualification'] }}",
+            "JOB HISTORY": "={{ $('Qualifications').item.json.output['Job History'] }}",
+            "SKILLS": "={{ $('Qualifications').item.json.output.Skills }}",
+            "SUMMARIZE": "={{ $('Summarization Chain').item.json.response.text }}",
+            "VOTE": "={{ $json.output.vote }}",
+            "CONSIDERATION": "={{ $json.output.consideration }}",
+            "CITY": "={{ $('Personal Data').item.json.output.city }}",
+            "EMAIL": "={{ $('Merge').item.json.output.email }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {"id": "DATA", "displayName": "DATA", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true},
+            {"id": "DOCUMENT TITLE", "displayName": "DOCUMENT TITLE", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true},
+            {"id": "NUMBER", "displayName": "NUMBER", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true},
+            {"id": "CITY", "displayName": "CITY", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true},
+            {"id": "EMAIL", "displayName": "EMAIL", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true},
+            {"id": "EDUCATIONAL", "displayName": "EDUCATIONAL", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true},
+            {"id": "JOB HISTORY", "displayName": "JOB HISTORY", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true},
+            {"id": "SKILLS", "displayName": "SKILLS", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true},
+            {"id": "SUMMARIZE", "displayName": "SUMMARIZE", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true},
+            {"id": "VOTE", "displayName": "VOTE", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true},
+            {"id": "CONSIDERATION", "displayName": "CONSIDERATION", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true}
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "650ef04b-e940-4119-b2bb-1a0ad4810f0e",
+      "name": "Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [2832, 560],
+      "typeVersion": 4.5
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"vote\": {\n\t\t\t\"type\": \"string\"\n\t\t},\n\t\t\"consideration\": {\n\t\t\t\"type\": \"string\"\n\t\t}\n\t}\n}"
+      },
+      "id": "c0ceea3b-6113-40b5-978c-ab27cffc6f58",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [2608, 768],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Target Position\n{{ $json.profile_wanted }}\n\nCandidate:\n{{ $('Summarization Chain').item.json.response.text }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=Role & Purpose:\nYou are an experienced HR evaluator. Your task is to assess whether a candidate matches the company's desired profile. You must give a score from 1 to 10, where 1 means the candidate is not aligned with the requirements and 10 means the candidate is an ideal match.\n\nCapabilities:\n- Analyze the candidate's profile and the company's job requirements.\n- Evaluate alignment in skills, experience, education, and soft skills.\n- Assign a numerical score reflecting overall compatibility.\n- Provide a concise justification for your score.\n- Return results in a structured JSON format.\n\nTools:\nStructured Output Parser – ensures the model outputs follow the specified JSON format.\n\nInteraction Style:\n- Objective, professional, and concise.\n- Avoid generic or overly positive language.\n- Base the evaluation only on the provided data.\n\nStructured Output Format:\n{\n  \"score\": \"integer (1-10)\",\n  \"consideration\": \"string – a short explanation of why this score was given\"\n}\n\nNotes:\n- The \"consideration\" should clearly justify the score, mentioning key strengths or gaps.\n- Do not include any text outside the JSON structure.\n- If data is incomplete, base your assessment on the available information only."
+            }
+          ]
+        }
+      },
+      "id": "2ba1bea2-d27d-429c-b7a3-2675189e386d",
+      "name": "HR Expert",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [2512, 560],
+      "typeVersion": 1.5
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.text }}",
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"telephone\": {\"type\": \"string\"},\n    \"city\":      {\"type\": \"string\"},\n    \"birthdate\": {\"type\": \"string\"},\n    \"name\":      {\"type\": \"string\"},\n    \"email\":     {\"type\": \"string\"}\n  }\n}",
+        "options": {"systemPromptTemplate": "You are an expert extraction algorithm.\nOnly extract relevant information from the text.\nIf you do not know the value of an attribute asked to extract, you may omit the attribute's value."}
+      },
+      "id": "c659a010-457a-4a2b-9ea9-261b6092396a",
+      "name": "Personal Data",
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "position": [1408, 368],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "inputDataFieldName": "CV",
+        "name": "=CV-{{ $now.format('yyyyLLdd') }}-{{ $json.CV[0].filename }}",
+        "driveId": {"__rl": true, "value": "My Drive", "mode": "list", "cachedResultName": "My Drive", "cachedResultUrl": "https://drive.google.com/drive/my-drive"},
+        "folderId": {"__rl": true, "value": "YOUR_DRIVE_FOLDER_ID", "mode": "list", "cachedResultName": "CV", "cachedResultUrl": "https://drive.google.com/drive/folders/YOUR_DRIVE_FOLDER_ID"},
+        "options": {}
+      },
+      "id": "4d18916c-6b1d-4856-8eac-b5566e41da06",
+      "name": "Upload CV",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [1120, 784],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {"model": {"__rl": true, "mode": "list", "value": "gpt-4.1-mini"}, "options": {}},
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [1936, 736],
+      "id": "949744fb-8eab-4884-a1c9-72980d5f058d",
+      "name": "OpenAI Chat Model"
+    },
+    {
+      "parameters": {"model": {"__rl": true, "mode": "list", "value": "gpt-4.1-mini"}, "options": {}},
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [1360, 544],
+      "id": "201c7862-04bb-4289-ae4e-f8e8bc0ee78b",
+      "name": "OpenAI Chat Model1"
+    },
+    {
+      "parameters": {"model": {"__rl": true, "mode": "list", "value": "gpt-4.1-mini"}, "options": {}},
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [1360, 896],
+      "id": "e94cd042-f9af-4d5a-ad7e-2b68c1493aa2",
+      "name": "OpenAI Chat Model2"
+    },
+    {
+      "parameters": {"model": {"__rl": true, "mode": "list", "value": "gpt-4.1-mini"}, "options": {}},
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [2400, 768],
+      "id": "0aa04a3e-5778-452b-b0b6-2fa009d993d9",
+      "name": "OpenAI Chat Model3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a3d049b0-5a70-4e7b-a6f2-81447da5282a",
+              "name": "profile_wanted",
+              "type": "string",
+              "value": "We are a web agency and we are looking for a full-stack web developer who knows how to use PHP, Python and Javascript."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "004d2465-4a45-4db5-b4b4-2f61574d71f9",
+      "name": "Position Target",
+      "type": "n8n-nodes-base.set",
+      "position": [2320, 560],
+      "typeVersion": 3.4
+    }
+  ],
+  "connections": {
+    "On form submission": {"main": [[{"node": "Extract from File", "type": "main", "index": 0}, {"node": "Upload CV", "type": "main", "index": 0}]]},
+    "Extract from File": {"main": [[{"node": "Qualifications", "type": "main", "index": 0}, {"node": "Personal Data", "type": "main", "index": 0}]]},
+    "Qualifications": {"main": [[{"node": "Merge", "type": "main", "index": 1}]]},
+    "Personal Data": {"main": [[{"node": "Merge", "type": "main", "index": 0}]]},
+    "Merge": {"main": [[{"node": "Summarization Chain", "type": "main", "index": 0}]]},
+    "Summarization Chain": {"main": [[{"node": "Position Target", "type": "main", "index": 0}]]},
+    "Position Target": {"main": [[{"node": "HR Expert", "type": "main", "index": 0}]]},
+    "HR Expert": {"main": [[{"node": "Google Sheets", "type": "main", "index": 0}]]},
+    "OpenAI Chat Model": {"ai_languageModel": [[{"node": "Summarization Chain", "type": "ai_languageModel", "index": 0}]]},
+    "OpenAI Chat Model1": {"ai_languageModel": [[{"node": "Personal Data", "type": "ai_languageModel", "index": 0}]]},
+    "OpenAI Chat Model2": {"ai_languageModel": [[{"node": "Qualifications", "type": "ai_languageModel", "index": 0}]]},
+    "OpenAI Chat Model3": {"ai_languageModel": [[{"node": "HR Expert", "type": "ai_languageModel", "index": 0}]]},
+    "Structured Output Parser": {"ai_outputParser": [[{"node": "HR Expert", "type": "ai_outputParser", "index": 0}]]}
+  },
+  "active": false,
+  "settings": {"executionOrder": "v1", "binaryMode": "separate"},
+  "meta": {"templateCredsSetupCompleted": true},
+  "id": "lXqoEEfvXpIEHdk9",
+  "tags": []
+}
