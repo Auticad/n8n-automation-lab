@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n8n-automation-lab · Guide ai workflow</title>
+<meta name="description" content="Guide HTML dei workflow n8n del repository n8n-automation-lab: dal form semplice al webhook con classificazione AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --accent:#e6a817; --code-bg:#f0ede8; --code-fg:#8b4513; --label:#f5edd8; --ink:#1f1f1f; --muted:#6a6a6a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:'IBM Plex Sans',system-ui,sans-serif; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 64px; }
+  h1 { font-size:1.9rem; margin:0 0 8px; }
+  h2 { font-size:1.15rem; color:var(--accent); border-bottom:2px solid var(--accent); padding-bottom:6px; margin:40px 0 16px; }
+  p.lead { color:var(--muted); margin:0 0 8px; }
+  code { font-family:'IBM Plex Mono',monospace; background:var(--code-bg); color:var(--code-fg); padding:1px 6px; border-radius:3px; font-size:.9em; }
+  table { width:100%; border-collapse:collapse; }
+  thead th { text-align:left; color:var(--accent); border-bottom:2px solid var(--accent); padding:8px 10px; font-size:.85rem; }
+  tbody td { padding:10px; border-bottom:1px solid #eee; vertical-align:top; }
+  td.n { font-family:'IBM Plex Mono',monospace; width:48px; }
+  .tag { display:inline-block; background:var(--label); border-radius:3px; padding:1px 8px; font-size:.78rem; margin-right:4px; }
+  a { color:#8b4513; }
+  footer { margin-top:48px; color:var(--muted); font-size:.85rem; }
+  @media print { tr, table { break-inside:avoid; } pre { white-space:pre-wrap; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>n8n-automation-lab</h1>
+  <p class="lead">Guide ai workflow n8n a complessità crescente: dal form con AI Agent al webhook con classificazione Gemini, retry e dead-letter.</p>
+  <p class="lead">Codice, JSON importabili e README: <a href="https://github.com/Auticad/n8n-automation-lab">github.com/Auticad/n8n-automation-lab</a></p>
+
+  <h2>Guide</h2>
+  <table>
+    <thead><tr><th>#</th><th>Workflow</th><th>Trigger</th><th>Guida</th></tr></thead>
+    <tbody>
+      <tr><td class="n">01</td><td>Consulenza<br><span class="tag">Gemini</span><span class="tag">Google Sheets</span><span class="tag">Gmail</span></td><td>Form pubblico</td><td><a href="guida_workflow_consulenza.html">Apri la guida</a></td></tr>
+      <tr><td class="n">02</td><td>Progetto1<br><span class="tag">Gemini API</span><span class="tag">Google Drive</span><span class="tag">dati binari</span></td><td>Form con upload</td><td><a href="guida_workflow_progetto1.html">Apri la guida</a></td></tr>
+      <tr><td class="n">03</td><td>Marketing Generator<br><span class="tag">OpenAI</span><span class="tag">Google Docs</span><span class="tag">fork parallelo</span></td><td>Manuale</td><td><a href="guida_workflow_marketing_generator.html">Apri la guida</a></td></tr>
+      <tr><td class="n">04</td><td>Video VEO3.1 KIE AI<br><span class="tag">Veo 3.1</span><span class="tag">polling loop</span><span class="tag">Gmail</span></td><td>Form con upload</td><td><a href="guida_workflow_video_veo31.html">Apri la guida</a></td></tr>
+      <tr><td class="n">05</td><td>Webhook Gemini Classifier<br><span class="tag">Gemini 2.5 Flash</span><span class="tag">retry</span><span class="tag">dead-letter</span></td><td>HTTP Webhook</td><td><a href="guida_workflow_webhook_gemini_classifier.html">Apri la guida</a> · <a href="diagramma_webhook_gemini_classifier.html">Diagramma</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Altri workflow</h2>
+  <table>
+    <thead><tr><th>#</th><th>Workflow</th><th>Trigger</th><th>Descrizione</th></tr></thead>
+    <tbody>
+      <tr><td class="n">06</td><td>Automazione Post LinkedIn<br><span class="tag">OpenAI</span><span class="tag">AI Agent</span><span class="tag">Tavily</span><span class="tag">LinkedIn</span></td><td>Messaggio Telegram</td><td><a href="https://github.com/Auticad/n8n-automation-lab/tree/main/workflows/06-automazione-post-linkedin">README su GitHub</a></td></tr>
+      <tr><td class="n">07</td><td>Generatore Storie AI<br><span class="tag">OpenAI</span><span class="tag">Runway ML</span><span class="tag">ElevenLabs</span><span class="tag">Google Drive</span></td><td>Chat n8n</td><td><a href="https://github.com/Auticad/n8n-automation-lab/tree/main/workflows/07-generatore-storie-ai">README su GitHub</a></td></tr>
+      <tr><td class="n">08</td><td>Panoramica Nodi AI<br><span class="tag">AI Agent</span><span class="tag">LLM Chain</span><span class="tag">Information Extractor</span><span class="tag">Text Classifier</span></td><td>Manuale</td><td><a href="https://github.com/Auticad/n8n-automation-lab/tree/main/workflows/08-guida-nodi-ai-n8n">README su GitHub</a></td></tr>
+      <tr><td class="n">09</td><td>Riepilogo Automatico Documenti<br><span class="tag">Google Drive</span><span class="tag">LLM Chain</span><span class="tag">Output Parser</span><span class="tag">Google Sheets</span></td><td>Google Drive (polling)</td><td><a href="https://github.com/Auticad/n8n-automation-lab/tree/main/workflows/09-riepilogo-automatico-documenti">README su GitHub</a></td></tr>
+      <tr><td class="n">10</td><td>Tracciatore Spese AI<br><span class="tag">AI Agent con memoria</span><span class="tag">Tool Workflow</span><span class="tag">Google Sheets</span></td><td>Chat n8n</td><td><a href="https://github.com/Auticad/n8n-automation-lab/tree/main/workflows/10-tracciatore-spese-ai">README su GitHub</a></td></tr>
+      <tr><td class="n">11</td><td>Valutatore CV HR Expert<br><span class="tag">Extract from File</span><span class="tag">Summarization Chain</span><span class="tag">Merge</span><span class="tag">Google Sheets</span></td><td>Form con upload</td><td><a href="https://github.com/Auticad/n8n-automation-lab/tree/main/workflows/11-valutatore-cv-hr-expert">README su GitHub</a></td></tr>
+    </tbody>
+  </table>
+
+  <footer>Pietro Cammise · licenza MIT · nei JSON gli ID di risorse e credenziali sono sostituiti da segnaposto.</footer>
+</main>
+</body>
+</html>

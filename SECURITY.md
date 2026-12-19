@@ -10,6 +10,8 @@ I workflow n8n contengono riferimenti a risorse esterne (fogli Google, cartelle 
 | ID Google Sheets | Nodo Google Sheets, campo `documentId` | Sostituisci con `YOUR_SPREADSHEET_ID` |
 | ID cartella Drive | Nodo Google Drive, campo `folderId` | Sostituisci con `YOUR_DRIVE_FOLDER_ID` |
 | Webhook ID personali | Campo `webhookId` in ogni nodo trigger | Sostituisci con `YOUR_WEBHOOK_ID` |
+| Host dell'istanza n8n Cloud | URL di esempio in README, guide e test | Usa `https://TUA-ISTANZA.app.n8n.cloud` |
+| `instanceId` | Campo `meta` dei JSON esportati | Elimina la riga `instanceId` prima del commit |
 | Token OAuth | Generati automaticamente da n8n | Non vengono esportati nei JSON — nessuna azione necessaria |
 
 ## Flusso di lavoro sicuro
@@ -18,6 +20,10 @@ I workflow n8n contengono riferimenti a risorse esterne (fogli Google, cartelle 
 2. Apri il JSON con un editor e cerca i valori sensibili con Ctrl+F (vedi tabella sopra)
 3. Sostituisci i valori reali con i placeholder indicati
 4. Solo allora fai commit
+
+## Webhook pubblici
+
+Il workflow 05 espone un webhook con path fisso e senza autenticazione. Se il workflow è attivo sulla tua istanza, chiunque conosca l'URL può inviare richieste e consumare la quota dell'API Gemini. Attiva il workflow solo per le prove oppure abilita la **Header Auth** sul nodo Webhook.
 
 ## Credenziali n8n
 

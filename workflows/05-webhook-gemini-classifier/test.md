@@ -1,13 +1,13 @@
 # Test Cases — 05 Webhook Gemini Classifier
 
-Base URL test: `https://pietrocam.app.n8n.cloud/webhook-test/webhook-gemini-classifier`
+Base URL test: `https://TUA-ISTANZA.app.n8n.cloud/webhook-test/webhook-gemini-classifier`
 
 ---
 
 ## 1. Happy path — evento transazionale
 
 ```cmd
-curl -X POST https://pietrocam.app.n8n.cloud/webhook-test/webhook-gemini-classifier -H "Content-Type: application/json" -d "{\"evento\": \"acquisto\", \"utente\": \"u123\", \"importo\": 49.99}"
+curl -X POST https://TUA-ISTANZA.app.n8n.cloud/webhook-test/webhook-gemini-classifier -H "Content-Type: application/json" -d "{\"evento\": \"acquisto\", \"utente\": \"u123\", \"importo\": 49.99}"
 ```
 
 **Atteso:** `200` — classificazione `transactional`, riga scritta su tab `Classificazioni`.
@@ -20,7 +20,7 @@ curl -X POST https://pietrocam.app.n8n.cloud/webhook-test/webhook-gemini-classif
 ## 2. Happy path — evento di errore applicativo
 
 ```cmd
-curl -X POST https://pietrocam.app.n8n.cloud/webhook-test/webhook-gemini-classifier -H "Content-Type: application/json" -d "{\"level\": \"error\", \"msg\": \"NullPointerException\", \"service\": \"payments\", \"ts\": 1700000000}"
+curl -X POST https://TUA-ISTANZA.app.n8n.cloud/webhook-test/webhook-gemini-classifier -H "Content-Type: application/json" -d "{\"level\": \"error\", \"msg\": \"NullPointerException\", \"service\": \"payments\", \"ts\": 1700000000}"
 ```
 
 **Atteso:** `200` — classificazione `error`, confidence alta (≥ 0.85).
@@ -33,7 +33,7 @@ curl -X POST https://pietrocam.app.n8n.cloud/webhook-test/webhook-gemini-classif
 ## 3. Happy path — payload vuoto
 
 ```cmd
-curl -X POST https://pietrocam.app.n8n.cloud/webhook-test/webhook-gemini-classifier -H "Content-Type: application/json" -d "{}"
+curl -X POST https://TUA-ISTANZA.app.n8n.cloud/webhook-test/webhook-gemini-classifier -H "Content-Type: application/json" -d "{}"
 ```
 
 **Atteso:** `200` — classificazione `other` (payload senza contesto), confidence bassa (< 0.6).
@@ -46,7 +46,7 @@ curl -X POST https://pietrocam.app.n8n.cloud/webhook-test/webhook-gemini-classif
 ## 4. Happy path — evento informativo
 
 ```cmd
-curl -X POST https://pietrocam.app.n8n.cloud/webhook-test/webhook-gemini-classifier -H "Content-Type: application/json" -d "{\"tipo\": \"newsletter\", \"oggetto\": \"Aggiornamento mensile prodotto\", \"destinatari\": 1240}"
+curl -X POST https://TUA-ISTANZA.app.n8n.cloud/webhook-test/webhook-gemini-classifier -H "Content-Type: application/json" -d "{\"tipo\": \"newsletter\", \"oggetto\": \"Aggiornamento mensile prodotto\", \"destinatari\": 1240}"
 ```
 
 **Atteso:** `200` — classificazione `informational`.
@@ -59,7 +59,7 @@ curl -X POST https://pietrocam.app.n8n.cloud/webhook-test/webhook-gemini-classif
 ## 5. Errore 415 — Content-Type sbagliato
 
 ```cmd
-curl -X POST https://pietrocam.app.n8n.cloud/webhook-test/webhook-gemini-classifier -H "Content-Type: text/plain" -d "{\"evento\": \"test\"}"
+curl -X POST https://TUA-ISTANZA.app.n8n.cloud/webhook-test/webhook-gemini-classifier -H "Content-Type: text/plain" -d "{\"evento\": \"test\"}"
 ```
 
 **Atteso:** `415` — rifiutato prima di chiamare Gemini. Nessuna riga su Sheets.
@@ -72,7 +72,7 @@ curl -X POST https://pietrocam.app.n8n.cloud/webhook-test/webhook-gemini-classif
 ## 6. Errore 400 — body non JSON
 
 ```cmd
-curl -X POST https://pietrocam.app.n8n.cloud/webhook-test/webhook-gemini-classifier -H "Content-Type: application/json" -d "questo non e json"
+curl -X POST https://TUA-ISTANZA.app.n8n.cloud/webhook-test/webhook-gemini-classifier -H "Content-Type: application/json" -d "questo non e json"
 ```
 
 **Atteso:** `400` — payload rifiutato. Nessuna riga su Sheets.
@@ -85,7 +85,7 @@ curl -X POST https://pietrocam.app.n8n.cloud/webhook-test/webhook-gemini-classif
 ## 7. Happy path — alert di sistema
 
 ```cmd
-curl -X POST https://pietrocam.app.n8n.cloud/webhook-test/webhook-gemini-classifier -H "Content-Type: application/json" -d "{\"alert\": \"CPU > 95%\", \"host\": \"prod-server-01\", \"durata_min\": 12}"
+curl -X POST https://TUA-ISTANZA.app.n8n.cloud/webhook-test/webhook-gemini-classifier -H "Content-Type: application/json" -d "{\"alert\": \"CPU > 95%\", \"host\": \"prod-server-01\", \"durata_min\": 12}"
 ```
 
 **Atteso:** `200` — classificazione `alert`, confidence alta.

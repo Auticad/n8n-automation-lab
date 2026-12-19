@@ -260,8 +260,7 @@
   },
   "versionId": "0c5f78c8-9324-4a25-ac87-cc07bd19a7bd",
   "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "YOUR_INSTANCE_ID"
+    "templateCredsSetupCompleted": true
   },
   "id": "Z2prdLuqZHmRjAap",
   "tags": []

@@ -1,5 +1,6 @@
 {
   "name": "05 — Webhook Gemini Classifier",
+  "active": false,
   "nodes": [
     {
       "parameters": {

@@ -70,9 +70,13 @@ Il loop di retry non è esprimibile nel formato SDK — va aggiunto una volta ne
 
 - Trascina un connettore dal nodo `Wait_60s` → `HTTP_Classifier_Gemini`
 
-### 5. Attiva il workflow
+### 5. Attiva il workflow solo quando serve
 
-Toggle **Inactive → Active** in alto a destra. L'URL webhook viene generato automaticamente.
+Il JSON viene importato **inattivo** (`"active": false`) e conviene lasciarlo così. Il webhook ha un path fisso e nessuna autenticazione: se il workflow resta attivo, chiunque conosca l'URL può inviare richieste e consumare la quota dell'API Gemini.
+
+- Per le prove usa la modalità test (`/webhook-test/`, vedi sotto): non richiede di attivare il workflow.
+- Per una prova in produzione: toggle **Inactive → Active** in alto a destra, esegui il test e **disattiva di nuovo** il workflow.
+- Se deve restare attivo, abilita la **Header Auth** sul nodo `Webhook` e invia l'header nelle richieste.
 
 ---
 
@@ -105,7 +109,7 @@ Toggle **Inactive → Active** in alto a destra. L'URL webhook viene generato au
 Con il workflow in modalità test (pulsante **Execute workflow** nel canvas):
 
 ```cmd
-curl -X POST https://pietrocam.app.n8n.cloud/webhook-test/webhook-gemini-classifier -H "Content-Type: application/json" -d "{\"evento\": \"acquisto\", \"utente\": \"u123\", \"importo\": 49.99}"
+curl -X POST https://TUA-ISTANZA.app.n8n.cloud/webhook-test/webhook-gemini-classifier -H "Content-Type: application/json" -d "{\"evento\": \"acquisto\", \"utente\": \"u123\", \"importo\": 49.99}"
 ```
 
 In produzione (workflow attivo), sostituisci `/webhook-test/` con `/webhook/`.
