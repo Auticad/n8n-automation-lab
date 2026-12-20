@@ -10,7 +10,7 @@ I workflow n8n contengono riferimenti a risorse esterne (fogli Google, cartelle 
 | ID Google Sheets | Nodo Google Sheets, campo `documentId` | Sostituisci con `YOUR_SPREADSHEET_ID` |
 | ID cartella Drive | Nodo Google Drive, campo `folderId` | Sostituisci con `YOUR_DRIVE_FOLDER_ID` |
 | Webhook ID personali | Campo `webhookId` in ogni nodo trigger | Sostituisci con `YOUR_WEBHOOK_ID` |
-| Host dell'istanza n8n Cloud | URL di esempio in README, guide e test | Usa `https://TUA-ISTANZA.app.n8n.cloud` |
+| Host della tua istanza n8n | URL di esempio in README, guide e test | Usa l'indirizzo locale predefinito `http://localhost:5678`, mai un host reale |
 | `instanceId` | Campo `meta` dei JSON esportati | Elimina la riga `instanceId` prima del commit |
 | Token OAuth | Generati automaticamente da n8n | Non vengono esportati nei JSON — nessuna azione necessaria |
 

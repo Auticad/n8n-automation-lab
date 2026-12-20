@@ -1,4 +1,5 @@
 {
+  "id": "Lab02Progetto100",
   "name": "Progetto1",
   "description": "Form che riceve un'immagine e un prompt, chiama Gemini 2.5 Flash Image per generare una nuova immagine e la salva su Google Drive.",
   "nodes": [

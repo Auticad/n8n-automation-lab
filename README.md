@@ -78,7 +78,13 @@ Il repository nasce come percorso di apprendimento e come portfolio: i workflow 
 
 ## Prerequisiti generali
 
-Serve **n8n**, in locale (`npx n8n`) o su cloud ([n8n Cloud](https://n8n.io/cloud/)). Per il workflow 05 la versione indicata è ≥ 1.0. Gli altri servizi dipendono dal workflow che vuoi usare:
+Serve **n8n** su una tua istanza, per esempio in Docker:
+
+```bash
+docker run -d --name n8n -p 127.0.0.1:5678:5678 -v n8n_data:/home/node/.n8n n8nio/n8n:2.30.7
+```
+
+Tutti gli 11 workflow sono stati importati senza errori su **n8n 2.30.7** in Docker (prova del 20/12/2026). La prova riguarda l'importazione: l'esecuzione richiede le credenziali dei servizi elencati sotto. Gli altri servizi dipendono dal workflow che vuoi usare:
 
 | Servizio | Workflow | Note |
 |---|---|---|
@@ -102,6 +108,15 @@ Prima di importare un workflow controlla piani e listini dei servizi: alcune pip
 4. Carica il file `.json` dalla cartella del workflow scelto
 5. Segui le istruzioni di configurazione nel README del workflow (credenziali, ID risorse)
 6. Prova il workflow con **Execute workflow**. Attivalo (toggle **Activate**) solo quando serve: i workflow con form o webhook pubblici sono raggiungibili da chiunque conosca l'URL (vedi [Sicurezza](#sicurezza))
+
+In alternativa, dalla riga di comando di un'istanza in Docker (il file deve essere visibile dentro il container, per esempio con `docker cp`):
+
+```bash
+docker cp workflows/01-consulenza/consulenza.json n8n:/tmp/consulenza.json
+docker exec n8n n8n import:workflow --input=/tmp/consulenza.json
+```
+
+L'importazione da riga di comando richiede il campo `id` nel JSON: tutti i file della raccolta lo hanno. I workflow importati restano inattivi e senza credenziali.
 
 ---
 
@@ -157,7 +172,7 @@ Alcuni ID di risorse sono stati anonimizzati per sicurezza. Prima di attivare un
 | `YOUR_WEBHOOK_ID` | Nodi trigger | Generato automaticamente da n8n all'importazione |
 | `YOUR_GEMINI_API_KEY` | URL nodo HTTP_Classifier_Gemini (workflow 05) | [aistudio.google.com](https://aistudio.google.com) → Get API key |
 
-Anche gli URL di esempio usano un segnaposto per l'host: `https://TUA-ISTANZA.app.n8n.cloud`.
+Gli URL di esempio usano l'indirizzo predefinito di un'istanza locale, `http://localhost:5678`: sostituiscilo con quello della tua istanza.
 
 ---
 

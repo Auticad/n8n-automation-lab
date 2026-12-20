@@ -53,7 +53,7 @@ flowchart TB
 
 | Risorsa | Dettaglio |
 |---|---|
-| n8n | Self-hosted o n8n Cloud, versione ≥ 1.0 |
+| n8n | Istanza propria (per esempio in Docker), versione ≥ 1.0; importato su 2.30.7 |
 | Google Gemini API key | Ottenibile gratuitamente da [Google AI Studio](https://aistudio.google.com/) → **Get API key** |
 | Credenziale Google Sheets | Tipo `Google Sheets OAuth2` configurata in n8n |
 | Google Sheets | Un foglio con due tab: `Classificazioni` e `Errors` (vedi struttura sotto) |
@@ -139,7 +139,7 @@ Il JSON viene importato **inattivo** (`"active": false`) e conviene lasciarlo co
 Con il workflow in modalità test (pulsante **Execute workflow** nel canvas):
 
 ```cmd
-curl -X POST https://TUA-ISTANZA.app.n8n.cloud/webhook-test/webhook-gemini-classifier -H "Content-Type: application/json" -d "{\"evento\": \"acquisto\", \"utente\": \"u123\", \"importo\": 49.99}"
+curl -X POST http://localhost:5678/webhook-test/webhook-gemini-classifier -H "Content-Type: application/json" -d "{\"evento\": \"acquisto\", \"utente\": \"u123\", \"importo\": 49.99}"
 ```
 
 In produzione (workflow attivo), sostituisci `/webhook-test/` con `/webhook/`.
